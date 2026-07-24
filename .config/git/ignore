@@ -18,3 +18,5 @@ __pycache__
 .terraform.tfstate.lock.info
 .terraform
 .mise.toml
+plan.md
+.cursor
