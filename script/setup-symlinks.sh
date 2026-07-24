@@ -14,4 +14,5 @@ ln -s $HOME/dotfiles/.config/git $HOME/.config/git
 ln -s $HOME/dotfiles/.config/nvim $HOME/.config/nvim
 ln -s $HOME/dotfiles/.config/powerline $HOME/.config/powerline
 ln -s $HOME/dotfiles/.config/karabiner $HOME/.config/karabiner
+ln -s $HOME/dotfiles/.config/mise $HOME/.config/mise
 
