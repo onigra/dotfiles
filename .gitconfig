@@ -1,6 +1,7 @@
 [user]
   name = onigra
   email = 3280467rec@gmail.com
+	signingkey = ~/.ssh/github.com/id_ed25519_new
 [color]
   # colorの設定(以下のコマンドは自動で色つける)
   ui = auto
@@ -29,3 +30,11 @@
 
 [init]
 	defaultBranch = main
+[commit]
+	gpgsign = true
+[tag]
+	gpgSign = true
+[gpg]
+	format = ssh
+[gpg "ssh"]
+  allowedSignersFile = ~/.ssh/allowed_singers
