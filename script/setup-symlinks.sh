@@ -7,8 +7,6 @@ ln -s $HOME/dotfiles/.tigrc $HOME/.tigrc
 ln -s $HOME/dotfiles/.zshrc $HOME/.zshrc
 ln -s $HOME/dotfiles/.zsh $HOME/.zsh
 ln -s $HOME/dotfiles/.tmux.conf $HOME/.tmux.conf
-ln -s $HOME/dotfiles/.peco $HOME/.peco
-ln -s $HOME/dotfiles/.rubocop.yml $HOME/.rubocop.yml
 
 ln -s $HOME/dotfiles/.config/git $HOME/.config/git
 ln -s $HOME/dotfiles/.config/nvim $HOME/.config/nvim
