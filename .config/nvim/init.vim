@@ -31,6 +31,7 @@ Plug 'hrsh7th/cmp-path'
 
 Plug 'hashivim/vim-terraform'
 Plug 'vim-scripts/nginx.vim'
+Plug 'vim-ruby/vim-ruby'
 
 " リッチなステータスバー
 Plug 'vim-airline/vim-airline'
