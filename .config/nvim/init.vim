@@ -26,9 +26,6 @@ Plug 'hrsh7th/cmp-nvim-lsp'
 Plug 'hrsh7th/cmp-buffer'
 Plug 'hrsh7th/cmp-path'
 
-" Lint
-" Plug 'w0rp/ale'
-
 Plug 'hashivim/vim-terraform'
 Plug 'vim-scripts/nginx.vim'
 Plug 'vim-ruby/vim-ruby'
