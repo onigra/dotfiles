@@ -40,27 +40,26 @@ Plug 'kana/vim-smartword'
 Plug 'junegunn/vim-easy-align'
 
 Plug 'tpope/vim-surround'
-Plug 'Yggdroot/indentLine'
 Plug 'vim-scripts/AnsiEsc.vim'
 Plug 'osyo-manga/vim-over'
 Plug 'tpope/vim-endwise'
 Plug 'terryma/vim-multiple-cursors'
 Plug 'thinca/vim-quickrun'
+Plug 'lukas-reineke/indent-blankline.nvim'
 
 call plug#end()
+
+"-------------------------------------------------------------------------------
+" indent-blankline.nvim
+" インデントガイド
+"-------------------------------------------------------------------------------
+lua require('indent_blankline_config')
 
 "-------------------------------------------------------------------------------
 " vim-airline
 " リッチなステータスバー
 "-------------------------------------------------------------------------------
 let g:airline_theme='angr'
-
-"-------------------------------------------------------------------------------
-" indentLine
-" わかりやすいインデント表示
-"-------------------------------------------------------------------------------
-let g:indentLine_color_term = 239
-let g:indentLine_conceallevel = 2
 
 "-------------------------------------------------------------------------------
 " vim-easy-align
@@ -87,7 +86,6 @@ set completeopt=menuone,noinsert,noselect
 
 " 補完使用時の余計なメッセージを表示しない
 set shortmess+=c
-
 
 "-------------------------------------------------------------------------------
 " start original .vimrc statements
@@ -165,10 +163,6 @@ autocmd BufWritePre *.tf TerraformFmt
 au BufRead,BufNewFile nginx.conf set ft=nginx
 
 autocmd BufRead,BufNewFile *.md set filetype=markdown
-
-" 拡張子がjsonの場合はindentLineを無効にする
-" jsonでindentLineがonになってるとダブルクォートが表示されなくてキモいため
-autocmd Filetype json let g:indentLine_enabled = 0
 
 "-------------------------------------------------------------------------------
 " Keybind
