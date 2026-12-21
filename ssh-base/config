@@ -3,7 +3,6 @@ Host *
   ControlPath ~/.ssh/mux-%r@%h:%p
   GSSAPIAuthentication no
   Compression yes
-  Cipher arcfour256
   ForwardAgent yes
   TCPKeepAlive yes
   ServerAliveInterval 15
