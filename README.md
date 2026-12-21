@@ -14,6 +14,8 @@ git clone git@github.com:onigra/dotfiles.git
 cd dotfiles
 
 brew bundle install --file homebrew/Brewfile
+./script/setup-configs.sh
+./script/setup-sshbase.sh
 ```
 
 ## iTerm2
