@@ -12,5 +12,5 @@ Host *
 
 Host github.com
   HostName github.com
-  IdentityFile ~/.ssh/github.com/id_ed25519
   User git
+#   IdentityFile ~/.ssh/github.com/id_ed25519
