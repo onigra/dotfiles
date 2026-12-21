@@ -87,7 +87,7 @@ brew bundle install --file ~/dotfiles/homebrew/Brewfile
 5. diff-highlightの設定
 
 ```sh
-ln -s $(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highlight $(brew --prefix)/bin
+ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highlight" "$(brew --prefix)/bin/diff-highlight"
 ```
 
 ## iTerm2
