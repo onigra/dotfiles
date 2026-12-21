@@ -1,11 +1,5 @@
 ---
 :backtrace: false
-:bulk_threshold: 1000
-:sources:
-- https://rubygems.org/
-:update_sources: true
 :verbose: false
-:concurrent_downloads: 8
-install: "--document=yri"
+install: "--no-document"
 update: "--no-document"
-benchmark: false
