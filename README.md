@@ -102,12 +102,13 @@ ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highligh
 mise install -y
 ```
 
-## iTerm2
+- iTerm2
 
-### フォント
+```sh
+./script/setup-iterm2.sh
+```
 
-[Hack](https://sourcefoundry.org/hack/)
-
-### iterm colorscheme
-
-[mbadolato/iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes)
+- iTerm2 を一度終了してから起動し直すと反映される
+- GUI で同じことをする場合は `Settings → General → Preferences` の「Load preferences from a custom folder」で `~/dotfiles/iterm2` を指定する
+- 設定を編集したあと dotfiles に保存したいときは、 `Settings → General → Settings` の「Save changes」を  `Automatically` にする
+  - 初回のみ Mac で要設定
