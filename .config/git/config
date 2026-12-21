@@ -36,7 +36,7 @@
 [gpg]
 	format = ssh
 [gpg "ssh"]
-  allowedSignersFile = ~/.ssh/signingkey/allowed_singers
+  allowedSignersFile = ~/.ssh/signingkey/allowed_signers
 
 # gh 経由で認証するための設定
 # hTTPS で GitHub / Gist に接続するときに Git がユーザー名・パスワード（実際は PAT や OAuth トークン）を
