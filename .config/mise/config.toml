@@ -6,3 +6,11 @@ disable_backends = ["asdf"]
 ruby = "4.0.10"
 node = "lts"
 pnpm = "12"
+
+[tasks."brew:upd"]
+description = "brew update, upgrade, cleanup"
+run = [
+  "brew update",
+  "brew upgrade",
+  "brew cleanup",
+]
