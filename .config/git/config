@@ -1,7 +1,7 @@
 [user]
   name = onigra
   email = 3280467rec@gmail.com
-  signingkey = ~/.ssh/signingkey/bitwarden-github-ssh-key.pub
+  signingkey = ~/.ssh/github.com/bitwarden-github-ssh-key.pub
 [color]
   # colorの設定(以下のコマンドは自動で色つける)
   ui = auto
@@ -36,7 +36,7 @@
 [gpg]
 	format = ssh
 [gpg "ssh"]
-  allowedSignersFile = ~/.ssh/signingkey/allowed_signers
+  allowedSignersFile = ~/.ssh/github.com/allowed_signers
 
 # gh 経由で認証するための設定
 # hTTPS で GitHub / Gist に接続するときに Git がユーザー名・パスワード（実際は PAT や OAuth トークン）を
