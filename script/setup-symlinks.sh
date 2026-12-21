@@ -1,7 +1,6 @@
 #!/bin/sh
 
 ln -s $HOME/dotfiles/.gemrc $HOME/.gemrc
-ln -s $HOME/dotfiles/.gitconfig $HOME/.gitconfig
 ln -s $HOME/dotfiles/.tigrc $HOME/.tigrc
 ln -s $HOME/dotfiles/.zshrc $HOME/.zshrc
 ln -s $HOME/dotfiles/.zsh $HOME/.zsh
