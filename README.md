@@ -43,12 +43,12 @@ Host github.com
   HostName github.com
   User git
   IdentitiesOnly yes
-  IdentityFile ~/.ssh/signingkey/bitwarden-github-ssh-key.pub
+  IdentityFile ~/.ssh/github.com/bitwarden-github-ssh-key.pub
 EOF
 
 chmod 600 ~/.ssh/config
 
-mkdir -r ~/.ssh/github.com
+mkdir -p ~/.ssh/github.com
 touch ~/.ssh/github.com/bitwarden-github-ssh-key.pub
 ```
 
@@ -63,7 +63,7 @@ git clone git@github.com:onigra/dotfiles.git
 1. brew bundle
 
 ```sh
-brew bundle install --file homebrew/Brewfile
+brew bundle install --file ~/dotfiles/homebrew/Brewfile
 ```
 
 2. 各種config
