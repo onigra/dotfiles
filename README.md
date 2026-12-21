@@ -1,21 +1,93 @@
-## Setup
+## 新規PCでのセットアップ
 
-### 事前準備
+### Homebrewのインストール
 
-1. Homebrewのインストール
+1. Xcode command line toolをインストール
+
+```sh
+xcode-select --install
+```
+
+2. Homebrewのインストール
   - https://brew.sh/ja/
-2. Xcode command line toolをインストール
-  - xcode-select --install 
 
-### リポジトリのcloneとセットアップスクリプトの実行
+3. dotfilesを `git clone` するのに最低限必要なもの
+
+```sh
+brew install git bitwarden
+```
+
+### sshの設定
+
+#### 基礎知識
+
+- githubにssh&signingするkeypairはbitwardenで管理している
+- 公開鍵は `$HOME/.ssh/github.com/bitwarden-github-ssh-key.pub` に置いて、bitwardenからコピペする
+
+#### sshconfigの作成
+
+```sh
+chmod 700 ~/.ssh
+
+cat <<'EOF' > ~/.ssh/config
+Host *
+  ControlMaster auto
+  ControlPath ~/.ssh/mux-%r@%h:%p
+  ControlPersist 10m
+  GSSAPIAuthentication no
+  StrictHostKeyChecking accept-new
+  ServerAliveInterval 15
+  ServerAliveCountMax 3
+
+Host github.com
+  HostName github.com
+  User git
+  IdentitiesOnly yes
+  IdentityFile ~/.ssh/signingkey/bitwarden-github-ssh-key.pub
+EOF
+
+chmod 600 ~/.ssh/config
+
+mkdir -r ~/.ssh/github.com
+touch ~/.ssh/github.com/bitwarden-github-ssh-key.pub
+```
+
+### リポジトリのclone
 
 ```sh
 git clone git@github.com:onigra/dotfiles.git
-cd dotfiles
+```
 
+### セットアップスクリプトの実行
+
+1. brew bundle
+
+```sh
 brew bundle install --file homebrew/Brewfile
+```
+
+2. 各種config
+
+```sh
 ./script/setup-configs.sh
-./script/setup-sshbase.sh
+```
+
+3. neovim
+
+```sh
+./script/setup-nvim.sh
+```
+
+4. gitの署名鍵の設定
+
+```sh
+./script/create-allowed_signers.sh
+```
+
+5. diff-highlightの設定
+
+```sh
+ln -s $(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highlight $(brew --prefix)/bin
 ```
 
 ## iTerm2
@@ -27,11 +99,3 @@ brew bundle install --file homebrew/Brewfile
 ### iterm colorscheme
 
 [mbadolato/iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes)
-
-## git
-
-### diff-highlight
-
-```sh
-ln -s $(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highlight $(brew --prefix)/bin
-```
