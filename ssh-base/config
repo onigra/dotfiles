@@ -1,14 +1,14 @@
 Host *
   ControlMaster auto
   ControlPath ~/.ssh/mux-%r@%h:%p
+  ControlPersist 10m
   GSSAPIAuthentication no
-  Compression yes
-  ForwardAgent yes
-  TCPKeepAlive yes
+  StrictHostKeyChecking accept-new
   ServerAliveInterval 15
   ServerAliveCountMax 3
 
 Host github.com
   HostName github.com
   User git
-#   IdentityFile ~/.ssh/github.com/id_ed25519
+  IdentitiesOnly yes
+  IdentityFile ~/.ssh/signingkey/bitwarden-github-ssh-key.pub
