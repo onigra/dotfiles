@@ -40,7 +40,11 @@ export PATH="$GOPATH/bin:$PATH"
 
 # Bitwardenデスクトップアプリ ssh agent連携
 # https://bitwarden.com/help/ssh-agent/
-export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
+_bw_ssh_agent_sock="$HOME/.bitwarden-ssh-agent.sock"
+if [[ -S "$_bw_ssh_agent_sock" ]]; then
+  export SSH_AUTH_SOCK="$_bw_ssh_agent_sock"
+fi
+unset _bw_ssh_agent_sock
 
 #################
 # 基本設定
