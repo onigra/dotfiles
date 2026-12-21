@@ -90,6 +90,12 @@ brew bundle --file ~/dotfiles/homebrew/Brewfile
 ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highlight" "$(brew --prefix)/bin/diff-highlight"
 ```
 
+6. mise install
+
+```sh
+mise install -y
+```
+
 ## iTerm2
 
 ### フォント
