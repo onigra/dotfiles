@@ -6,6 +6,13 @@ disable_backends = ["asdf"]
 ruby = "4.0.10"
 node = "lts"
 pnpm = "12"
+neovim = "latest"
+ripgrep = "latest"
+fd = "latest"
+fzf = "latest"
+bat = "latest"
+jq = "latest"
+gh = "latest"
 
 [tasks."brew:upd"]
 description = "brew update, upgrade, cleanup"

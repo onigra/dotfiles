@@ -3,9 +3,7 @@
 #   brew bundle --file=~/dotfiles/homebrew/Brewfile
 
 brew "git"
-brew "gh"
 brew "tig"
-brew "jq"
 brew "jnv"
 
 brew "wget"
@@ -26,14 +24,6 @@ brew "ghq"
 brew "mise"
 brew "tmux"
 brew "font-hack-nerd-font"
-
-brew "fzf"
-brew "bat"
-
-brew "neovim"
-# telescope.vim の依存関係に必要
-brew "ripgrep"
-brew "fd"
 
 cask "bitwarden"
 cask "iterm2"
