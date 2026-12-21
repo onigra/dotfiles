@@ -72,6 +72,13 @@ brew bundle --file ~/dotfiles/homebrew/Brewfile
 ./script/setup-configs.sh
 ```
 
+- mise install
+
+```sh
+mise trust ~/dotfiles/.config/mise/config.toml
+mise install -y
+```
+
 - gh login
 
 ```sh
@@ -94,12 +101,6 @@ gh auth login
 
 ```sh
 ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highlight" "$(brew --prefix)/bin/diff-highlight"
-```
-
-- mise install
-
-```sh
-mise install -y
 ```
 
 - iTerm2
