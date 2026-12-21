@@ -1,3 +1,8 @@
 [settings]
 idiomatic_version_file_enable_tools = ["node", "ruby"]
 disable_backends = ["asdf"]
+
+[tools]
+ruby = "4.0.10"
+node = "lts"
+pnpm = "12"
