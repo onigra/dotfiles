@@ -38,6 +38,10 @@ export LESS="-R"
 export GOPATH=$HOME
 export PATH="$GOPATH/bin:$PATH"
 
+# Bitwardenデスクトップアプリ ssh agent連携
+# https://bitwarden.com/help/ssh-agent/
+export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
+
 #################
 # 基本設定
 #################
