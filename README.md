@@ -63,7 +63,7 @@ git clone git@github.com:onigra/dotfiles.git
 1. brew bundle
 
 ```sh
-brew bundle install --file ~/dotfiles/homebrew/Brewfile
+brew bundle --file ~/dotfiles/homebrew/Brewfile
 ```
 
 2. 各種config
