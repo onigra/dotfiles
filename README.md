@@ -7,7 +7,7 @@
 2. Xcode command line toolをインストール
   - xcode-select --install 
 
-### リポジトリのcloneとセットアップの実行
+### リポジトリのcloneとセットアップスクリプトの実行
 
 ```sh
 git clone git@github.com:onigra/dotfiles.git
