@@ -35,4 +35,5 @@ brew "neovim"
 brew "ripgrep"
 brew "fd"
 
-brew "bitwarden"
+cask "bitwarden"
+cask "iterm2"
