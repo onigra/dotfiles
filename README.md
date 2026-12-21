@@ -60,37 +60,43 @@ git clone git@github.com:onigra/dotfiles.git
 
 ### セットアップスクリプトの実行
 
-1. brew bundle
+- brew bundle
 
 ```sh
 brew bundle --file ~/dotfiles/homebrew/Brewfile
 ```
 
-2. 各種config
+-  各種config
 
 ```sh
 ./script/setup-configs.sh
 ```
 
-3. neovim
+- gh login
+
+```sh
+gh auth login
+```
+
+- neovim
 
 ```sh
 ./script/setup-nvim.sh
 ```
 
-4. gitの署名鍵の設定
+- gitの署名鍵の設定
 
 ```sh
 ./script/create-allowed_signers.sh
 ```
 
-5. diff-highlightの設定
+- diff-highlightの設定
 
 ```sh
 ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highlight" "$(brew --prefix)/bin/diff-highlight"
 ```
 
-6. mise install
+- mise install
 
 ```sh
 mise install -y
