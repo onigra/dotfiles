@@ -34,3 +34,5 @@ brew "neovim"
 # telescope.vim の依存関係に必要
 brew "ripgrep"
 brew "fd"
+
+brew "bitwarden"
