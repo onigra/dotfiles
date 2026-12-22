@@ -111,6 +111,14 @@ gh auth login
 ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highlight" "$(brew --prefix)/bin/diff-highlight"
 ```
 
+- tmux（TPM とプラグイン）
+
+```sh
+./script/setup-tmux.sh
+```
+
+- プラグインを追加・更新するときは tmux 内で `prefix + I`（install） / `prefix + U`（update）
+
 - iTerm2
 
 ```sh
