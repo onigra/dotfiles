@@ -3289,7 +3289,7 @@
 			<key>Close Sessions On End</key>
 			<true/>
 			<key>Columns</key>
-			<integer>80</integer>
+			<integer>240</integer>
 			<key>Command</key>
 			<string>/opt/homebrew/bin/zsh</string>
 			<key>Cursor Color</key>
@@ -3462,6 +3462,8 @@
 			</dict>
 			<key>Guid</key>
 			<string>B0FCA544-0B2E-4404-83DD-A220914C745D</string>
+			<key>Height Percentage</key>
+			<integer>-1</integer>
 			<key>Horizontal Spacing</key>
 			<real>1</real>
 			<key>Idle Code</key>
@@ -3516,6 +3518,8 @@
 			</dict>
 			<key>Load Shell Integration Automatically</key>
 			<false/>
+			<key>Lock Window Size Automatically</key>
+			<false/>
 			<key>Match Background Color (Dark)</key>
 			<dict>
 				<key>Alpha Component</key>
@@ -3561,7 +3565,7 @@
 			<key>Right Option Key Sends</key>
 			<integer>0</integer>
 			<key>Rows</key>
-			<integer>25</integer>
+			<integer>70</integer>
 			<key>Screen</key>
 			<integer>-1</integer>
 			<key>Scrollback Lines</key>
@@ -3676,8 +3680,10 @@
 			<real>1</real>
 			<key>Visual Bell</key>
 			<true/>
+			<key>Width Percentage</key>
+			<integer>-1</integer>
 			<key>Window Type</key>
-			<integer>15</integer>
+			<integer>0</integer>
 			<key>Working Directory</key>
 			<string>/Users/onigra</string>
 		</dict>
@@ -3725,8 +3731,12 @@
 	<false/>
 	<key>TabViewType</key>
 	<integer>0</integer>
+	<key>UseLionStyleFullscreen</key>
+	<true/>
 	<key>VisualIndicatorForEsc</key>
 	<false/>
+	<key>WindowPlacement</key>
+	<integer>3</integer>
 	<key>com.apple.WebPrivacy.ResourceMonitorURLsVersion</key>
 	<string>qrsAAAGXnXBrwGxMO6s=</string>
 	<key>findMode_iTerm</key>
