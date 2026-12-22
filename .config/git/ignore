@@ -20,3 +20,4 @@ __pycache__
 .mise.toml
 plan.md
 .cursor
+.config/tmux/plugins/
