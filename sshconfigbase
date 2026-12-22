@@ -11,4 +11,4 @@ Host github.com
   HostName github.com
   User git
   IdentitiesOnly yes
-  IdentityFile ~/.ssh/signingkey/bitwarden-github-ssh-key.pub
+  IdentityFile ~/.ssh/github.com/bitwarden-github-ssh-key.pub
