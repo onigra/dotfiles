@@ -67,6 +67,12 @@ git clone git@github.com:onigra/dotfiles.git ~/dotfiles
 brew bundle --file ~/dotfiles/homebrew/Brewfile
 ```
 
+- デフォルトシェルをhomebrewでインストールしたzshにする
+
+```sh
+chsh -s $(brew --prefix zsh)/bin/zsh
+```
+
 -  各種config
 
 ```sh
