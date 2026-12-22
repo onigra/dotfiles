@@ -27,3 +27,4 @@ brew "font-hack-nerd-font"
 
 cask "bitwarden"
 cask "iterm2"
+cask "karabiner-elements"

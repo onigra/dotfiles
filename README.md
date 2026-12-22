@@ -79,6 +79,9 @@ chsh -s $(brew --prefix zsh)/bin/zsh
 ./script/setup-configs.sh
 ```
 
+- Karabiner-Elements
+  - アプリを起動し、システム設定で `入力監視` と `アクセシビリティ` の権限を許可する
+
 - mise install
 
 ```sh
