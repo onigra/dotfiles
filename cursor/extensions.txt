@@ -1,0 +1,4 @@
+asvetliakov.vscode-neovim
+shopify.ruby-extensions-pack
+shopify.ruby-lsp
+sorbet.sorbet-vscode-extension

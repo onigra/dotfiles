@@ -1,0 +1,19 @@
+{
+  "window.autoDetectColorScheme": true,
+  "cursor.composer.shouldChimeAfterChatFinishes": true,
+  "cursor.general.glassShowWarningNotifications": true,
+  "files.autoSave": "afterDelay",
+  "editor.tabSize": 2,
+  "workbench.preferredLightColorTheme": "Cursor Dark",
+  "extensions.experimental.affinity": {
+    "asvetliakov.vscode-neovim": 1
+  },
+  "explorer.confirmDragAndDrop": false,
+  "vscode-neovim.neovimInitVimPaths.darwin": "~/.config/nvim/init.vim",
+  "files.insertFinalNewline": true,
+  "git.openRepositoryInParentFolders": "never",
+  "workbench.colorTheme": "Spinel",
+  "rubyLsp.formatter": "standard",
+  "extensions.installCooldownHours": 168,
+  "explorer.confirmDelete": false
+}

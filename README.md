@@ -138,3 +138,10 @@ ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highligh
 ```sh
 ./script/doctor.sh
 ```
+
+## Cursorのsetup
+
+
+```sh
+./script/setup-cursor.sh
+```
