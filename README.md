@@ -132,3 +132,9 @@ ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highligh
 - GUI で同じことをする場合は `Settings → General → Preferences` の「Load preferences from a custom folder」で `~/dotfiles/iterm2` を指定する
 - 設定を編集したあと dotfiles に保存したいときは、 `Settings → General → Settings` の「Save changes」を  `Automatically` にする
   - 初回のみ Mac で要設定
+
+### 確認用スクリプト
+
+```sh
+./script/doctor.sh
+```
