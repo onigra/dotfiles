@@ -6,13 +6,13 @@ disable_backends = ["asdf"]
 ruby = "4.0.10"
 node = "lts"
 pnpm = "12"
-neovim = "latest"
-ripgrep = "latest"
-fd = "latest"
-fzf = "latest"
-bat = "latest"
-jq = "latest"
 gh = "latest"
+jq = "latest"
+neovim = "latest"
+fzf = "latest"
+ripgrep = "latest" # 高速なgrep fzf関連
+fd = "latest"      # 高速なfind fzf関連
+bat = "latest"     # シンタックスハイライト付きcat fzf関連
 
 [tasks."brew:upd"]
 description = "brew update, upgrade, cleanup"
