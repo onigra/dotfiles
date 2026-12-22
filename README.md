@@ -56,7 +56,7 @@ mkdir -p ~/.ssh/github.com
 ### リポジトリのclone
 
 ```sh
-git clone git@github.com:onigra/dotfiles.git
+git clone git@github.com:onigra/dotfiles.git ~/dotfiles
 ```
 
 ### セットアップスクリプトの実行
