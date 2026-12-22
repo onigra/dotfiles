@@ -17,6 +17,9 @@ xcode-select --install
 brew install git bitwarden
 ```
 
+- Bitwarden Desktopをインストールしたらssh agentを有効化しておく
+  - https://bitwarden.com/help/ssh-agent/
+
 ### sshの設定
 
 #### 基礎知識
