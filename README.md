@@ -82,7 +82,7 @@ chsh -s $(brew --prefix zsh)/bin/zsh
 - mise install
 
 ```sh
-mise trust ~/dotfiles/.config/mise/config.toml
+mise trust ~/.config/mise/config.toml
 mise install -y
 ```
 
