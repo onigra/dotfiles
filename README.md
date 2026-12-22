@@ -96,6 +96,7 @@ gh auth login
 
 ```sh
 ./script/setup-nvim.sh
+./script/install-solargraph.sh
 ```
 
 - gitの署名鍵の設定
