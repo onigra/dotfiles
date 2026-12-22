@@ -50,9 +50,7 @@ Host github.com
 EOF
 
 chmod 600 ~/.ssh/config
-
 mkdir -p ~/.ssh/github.com
-touch ~/.ssh/github.com/bitwarden-github-ssh-key.pub
 ```
 
 ### リポジトリのclone
