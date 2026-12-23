@@ -39,8 +39,8 @@
 # どう取るかを決める設定
 # gh auth setup-git を叩くとこれが入る
 [credential "https://github.com"]
-	helper =
-	helper = !/usr/bin/env gh auth git-credential
+	helper = 
+	helper = !/Users/onigra/.local/share/mise/installs/gh/latest/.mise-bins/gh auth git-credential
 [credential "https://gist.github.com"]
-	helper =
-	helper = !/usr/bin/env gh auth git-credential
+	helper = 
+	helper = !/Users/onigra/.local/share/mise/installs/gh/latest/.mise-bins/gh auth git-credential
