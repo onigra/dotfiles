@@ -21,6 +21,7 @@ export HOMEBREW_NO_AUTO_UPDATE=1
 # LANG
 export LANG=ja_JP.UTF-8
 export LESSCHARSET=utf-8
+export LC_MESSAGES=en_US.UTF-8
 
 # EDITOR
 export EDITOR="nvim"
