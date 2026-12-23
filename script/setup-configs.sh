@@ -26,7 +26,7 @@ ensure_symlink "$dotfiles/.gemrc" "$HOME/.gemrc"
 ensure_symlink "$dotfiles/.zshrc" "$HOME/.zshrc"
 ensure_symlink "$dotfiles/.zsh" "$HOME/.zsh"
 
-config_dirs='git nvim powerline karabiner tig tmux'
+config_dirs='git nvim karabiner tig tmux'
 for config in $config_dirs; do
   ensure_symlink "$dotfiles/.config/$config" "$HOME/.config/$config"
 done
