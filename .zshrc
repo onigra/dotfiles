@@ -178,3 +178,7 @@ eval "$(mise activate zsh)"
 
 source <(fzf --zsh)
 
+# cursor-agent インストール時にこれが足される
+# 今後管理するかは未定
+# agent-host: ~/.local/bin on PATH
+export PATH="$HOME/.local/bin:$PATH"
