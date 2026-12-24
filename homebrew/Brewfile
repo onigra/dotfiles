@@ -23,7 +23,7 @@ brew "git-now"
 brew "ghq"
 brew "mise"
 brew "tmux"
-brew "font-hack-nerd-font"
+cask "font-hack-nerd-font"
 
 cask "bitwarden"
 cask "iterm2"
