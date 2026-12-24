@@ -101,8 +101,7 @@ brew bundle --file ~/dotfiles/homebrew/Brewfile
 - 各種 config
 
 ```sh
-cd ~/dotfiles
-./script/setup-configs.sh
+./dotfiles/script/setup-configs.sh
 ```
 
 - Karabiner-Elements
@@ -130,14 +129,14 @@ gh auth login
 - neovim
 
 ```sh
-./script/setup-nvim.sh
-./script/install-solargraph.sh
+./dotfiles/script/setup-nvim.sh
+./dotfiles/script/install-solargraph.sh
 ```
 
 - git の署名鍵の設定
 
 ```sh
-./script/create-allowed_signers.sh
+./dotfiles/script/create-allowed_signers.sh
 ```
 
 - diff-highlight の設定
@@ -149,7 +148,7 @@ ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highligh
 - tmux（TPM とプラグイン）
 
 ```sh
-./script/setup-tmux.sh
+./dotfiles/script/setup-tmux.sh
 ```
 
 - プラグインを追加・更新するときは tmux 内で `prefix + I`（install） / `prefix + U`（update）
@@ -157,7 +156,7 @@ ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highligh
 - iTerm2
 
 ```sh
-./script/setup-iterm2.sh
+./dotfiles/script/setup-iterm2.sh
 ```
 
 - Hack Nerd Font は Phase 2 の `brew bundle`（`homebrew/Brewfile` の `cask "font-hack-nerd-font"`）で入る
@@ -166,18 +165,13 @@ ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highligh
 - 設定を編集したあと dotfiles に保存したいときは、 `Settings → General → Settings` の「Save changes」を  `Automatically` にする
   - 初回のみ Mac で要設定
 
-#### 確認（doctor）
+#### 確認
 
 ```sh
-cd ~/dotfiles
-./script/doctor.sh
+./dotfiles/script/doctor.sh
 ```
 
-- Bitwarden 起動済み、`SSH_AUTH_SOCK` が効いているシェルで実行（新しい zsh または Phase 1 と同様の export）。
-- Phase 1 のチェックポイントで `ssh -T` を飛ばしていた場合、ここで初めて `ssh -T` が走る。
-
 ## Cursorのsetup
-
 
 ```sh
 ./script/setup-cursor.sh
