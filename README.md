@@ -2,8 +2,6 @@
 
 ### Phase 1 — clone 前（GitHub に SSH で繋ぐ）
 
-#### Homebrew
-
 1. Xcode command line tool をインストール
 
 ```sh
@@ -20,7 +18,12 @@ brew install git
 brew install --cask bitwarden
 ```
 
-#### Bitwarden SSH エージェント
+### SSH セットアップ
+
+- GitHub の鍵は Bitwarden 管理
+- 公開鍵パス: `$HOME/.ssh/github.com/bitwarden-github-ssh-key.pub`
+
+#### Bitwarden SSH Agent のセットアップ
 
 1. Bitwarden Desktop を起動
 2. 設定で SSH エージェントを有効化
@@ -31,21 +34,16 @@ brew install --cask bitwarden
 test -S "$HOME/.bitwarden-ssh-agent.sock" && echo OK
 ```
 
-4. **clone 前のターミナル**で一時的にエージェントを使う:
+4. clone 前のターミナルで一時的にエージェントを使う:
 
 ```sh
 export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
 ```
 
-- clone 後に `setup-configs.sh` で `.zshrc` を symlink すると、新しい zsh ではソケットがあるとき自動で `SSH_AUTH_SOCK` が設定される
 - 以下の `ssh -T` は **export した同じシェル**で実行する
 
-#### 基礎知識
 
-- GitHub の鍵は Bitwarden 管理
-- 公開鍵パス: `$HOME/.ssh/github.com/bitwarden-github-ssh-key.pub`
-
-#### SSH セットアップ
+#### SSH 関連ファイルの作成
 
 ```sh
 mkdir -p ~/.ssh/github.com
@@ -74,9 +72,6 @@ touch ~/.ssh/github.com/bitwarden-github-ssh-key.pub
 chmod 644 ~/.ssh/github.com/bitwarden-github-ssh-key.pub
 ```
 
-- エディタで Bitwarden の公開鍵1行を貼り付ける。`create-allowed_signers.sh` は Phase 2 まで実行しない。
-- config の内容はリポジトリの `sshconfigbase` と同一。
-
 #### Phase 1 チェックポイント
 
 ```sh
@@ -89,7 +84,7 @@ ssh -T git@github.com
 
 期待: GitHub からの応答（`Hi <username>! You've successfully authenticated...` など）。`Permission denied` のときは公開鍵の登録・Bitwarden エージェント・`SSH_AUTH_SOCK` の export を見直す。
 
-#### clone
+### dotfiles の clone
 
 ```sh
 git clone git@github.com:onigra/dotfiles.git ~/dotfiles
@@ -144,8 +139,6 @@ gh auth login
 ```sh
 ./script/create-allowed_signers.sh
 ```
-
-  - **注記:** Phase 1 で公開鍵を貼り済みであること。`setup-configs` 後（git config symlink 後）に実行する。
 
 - diff-highlight の設定
 
