@@ -1,35 +1,54 @@
 ## 新規PCでのセットアップ
 
-### Homebrewのインストール
+### Phase 1 — clone 前（GitHub に SSH で繋ぐ）
 
-1. Xcode command line toolをインストール
+#### Homebrew
+
+1. Xcode command line tool をインストール
 
 ```sh
 xcode-select --install
 ```
 
-2. Homebrewのインストール
+2. Homebrew のインストール
   - https://brew.sh/ja/
 
-3. dotfilesを `git clone` するのに最低限必要なもの
+3. dotfiles を `git clone` するのに最低限必要なもの
 
 ```sh
-brew install git bitwarden
+brew install git
+brew install --cask bitwarden
 ```
 
-- Bitwarden Desktopをインストールしたらssh agentを有効化しておく
-  - https://bitwarden.com/help/ssh-agent/
+#### Bitwarden SSH エージェント
 
-### sshの設定
+1. Bitwarden Desktop を起動
+2. 設定で SSH エージェントを有効化
+  - https://bitwarden.com/ja-jp/help/ssh-agent/
+3. ソケット確認:
+
+```sh
+test -S "$HOME/.bitwarden-ssh-agent.sock" && echo OK
+```
+
+4. **clone 前のターミナル**で一時的にエージェントを使う:
+
+```sh
+export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
+```
+
+- clone 後に `setup-configs.sh` で `.zshrc` を symlink すると、新しい zsh ではソケットがあるとき自動で `SSH_AUTH_SOCK` が設定される
+- 以下の `ssh -T` は **export した同じシェル**で実行する
 
 #### 基礎知識
 
-- githubにssh&signingするkeypairはbitwardenで管理している
-- 公開鍵は `$HOME/.ssh/github.com/bitwarden-github-ssh-key.pub` に置いて、bitwardenからコピペする
+- GitHub の鍵は Bitwarden 管理
+- 公開鍵パス: `$HOME/.ssh/github.com/bitwarden-github-ssh-key.pub`
 
-#### sshconfigの作成
+#### SSH セットアップ
 
 ```sh
+mkdir -p ~/.ssh/github.com
 chmod 700 ~/.ssh
 
 cat <<'EOF' > ~/.ssh/config
@@ -50,16 +69,31 @@ Host github.com
 EOF
 
 chmod 600 ~/.ssh/config
-mkdir -p ~/.ssh/github.com
+
+touch ~/.ssh/github.com/bitwarden-github-ssh-key.pub
+chmod 644 ~/.ssh/github.com/bitwarden-github-ssh-key.pub
 ```
 
-### リポジトリのclone
+- エディタで Bitwarden の公開鍵1行を貼り付ける。`create-allowed_signers.sh` は Phase 2 まで実行しない。
+- config の内容はリポジトリの `sshconfigbase` と同一。
+
+#### Phase 1 チェックポイント
+
+```sh
+test -f ~/.ssh/config
+test -s ~/.ssh/github.com/bitwarden-github-ssh-key.pub
+test -S "$HOME/.bitwarden-ssh-agent.sock"
+export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
+ssh -T git@github.com
+```
+
+#### clone
 
 ```sh
 git clone git@github.com:onigra/dotfiles.git ~/dotfiles
 ```
 
-### セットアップスクリプトの実行
+### Phase 2 — clone 後
 
 - brew bundle
 
@@ -67,9 +101,10 @@ git clone git@github.com:onigra/dotfiles.git ~/dotfiles
 brew bundle --file ~/dotfiles/homebrew/Brewfile
 ```
 
--  各種config
+- 各種 config
 
 ```sh
+cd ~/dotfiles
 ./script/setup-configs.sh
 ```
 
@@ -83,7 +118,7 @@ mise trust ~/.config/mise/config.toml
 mise install -y
 ```
 
-- デフォルトシェルをhomebrewでインストールしたzshにする
+- デフォルトシェルを homebrew でインストールした zsh にする
 
 ```sh
 chsh -s $(brew --prefix zsh)/bin/zsh
@@ -102,13 +137,15 @@ gh auth login
 ./script/install-solargraph.sh
 ```
 
-- gitの署名鍵の設定
+- git の署名鍵の設定
 
 ```sh
 ./script/create-allowed_signers.sh
 ```
 
-- diff-highlightの設定
+  - **注記:** Phase 1 で公開鍵を貼り済みであること。`setup-configs` 後（git config symlink 後）に実行する。
+
+- diff-highlight の設定
 
 ```sh
 ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highlight" "$(brew --prefix)/bin/diff-highlight"
@@ -133,11 +170,14 @@ ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highligh
 - 設定を編集したあと dotfiles に保存したいときは、 `Settings → General → Settings` の「Save changes」を  `Automatically` にする
   - 初回のみ Mac で要設定
 
-### 確認用スクリプト
+#### 確認（doctor）
 
 ```sh
+cd ~/dotfiles
 ./script/doctor.sh
 ```
+
+- Bitwarden 起動済み、`SSH_AUTH_SOCK` が効いているシェルで実行。
 
 ## Cursorのsetup
 
