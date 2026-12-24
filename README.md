@@ -87,6 +87,8 @@ export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
 ssh -T git@github.com
 ```
 
+期待: GitHub からの応答（`Hi <username>! You've successfully authenticated...` など）。`Permission denied` のときは公開鍵の登録・Bitwarden エージェント・`SSH_AUTH_SOCK` の export を見直す。
+
 #### clone
 
 ```sh
@@ -165,6 +167,7 @@ ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highligh
 ./script/setup-iterm2.sh
 ```
 
+- Hack Nerd Font は Phase 2 の `brew bundle`（`homebrew/Brewfile` の `cask "font-hack-nerd-font"`）で入る
 - iTerm2 を一度終了してから起動し直すと反映される
 - GUI で同じことをする場合は `Settings → General → Preferences` の「Load preferences from a custom folder」で `~/dotfiles/iterm2` を指定する
 - 設定を編集したあと dotfiles に保存したいときは、 `Settings → General → Settings` の「Save changes」を  `Automatically` にする
@@ -177,7 +180,8 @@ cd ~/dotfiles
 ./script/doctor.sh
 ```
 
-- Bitwarden 起動済み、`SSH_AUTH_SOCK` が効いているシェルで実行。
+- Bitwarden 起動済み、`SSH_AUTH_SOCK` が効いているシェルで実行（新しい zsh または Phase 1 と同様の export）。
+- Phase 1 のチェックポイントで `ssh -T` を飛ばしていた場合、ここで初めて `ssh -T` が走る。
 
 ## Cursorのsetup
 
