@@ -1,11 +1,11 @@
 # tomasr/molokai
 local fzf_color_option='--color=bg+:#293739,bg:#1B1D1E,border:#808080,spinner:#E6DB74,hl:#7E8E91,fg:#F8F8F2,header:#7E8E91,info:#A6E22E,pointer:#A6E22E,marker:#F92672,fg+:#F8F8F2,prompt:#F92672,hl+:#F92672'
 
-export FZF_DEFAULT_OPTS="--reverse --border --height=90% '${fzf_color_option}'"
+export FZF_DEFAULT_OPTS="--reverse --border --height=90% ${fzf_color_option}"
 
 # ls でディレクトリだけ表示して tree して中身をざっと見れる君
 function ffdp() {
-  ls -df */ | fzf --preview 'tree -C {} | head -200'
+  gls -d --color=auto */ | fzf --preview 'tree -C {} | head -200'
 }
 
 # fzf で検索したファイルを vim で開く
