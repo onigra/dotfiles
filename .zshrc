@@ -61,6 +61,9 @@ setopt mark_dirs
 setopt null_glob
 setopt nonomatch # http://shirusu-ni-tarazu.hatenablog.jp/entry/2013/01/18/034233
 
+# EDITOR=nvim のとき zsh は Vi キーバインドになるため、Emacs (Ctrl-a/e など) を明示
+bindkey -e
+
 autoload -Uz colors; colors
 autoload -Uz compinit; compinit
 autoload -Uz vcs_info
