@@ -17,9 +17,9 @@ function current_branch() {
 # sed
 alias sed='gsed'
 
-# neovim
-alias vi='env LANG=ja_JP.UTF-8 nvim "$@"'
-alias vim='env LANG=ja_JP.UTF-8 nvim "$@"'
+# neovim（alias では "$@" が効かないため function）
+vi() { env LANG=ja_JP.UTF-8 nvim "$@" }
+vim() { env LANG=ja_JP.UTF-8 nvim "$@" }
 
 ## diff
 ## colordiff: http://www.glidenote.com/archives/1403
