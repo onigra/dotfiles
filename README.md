@@ -92,16 +92,16 @@ git clone git@github.com:onigra/dotfiles.git ~/dotfiles
 
 ### Phase 2 — clone 後
 
-- brew bundle
-
-```sh
-brew bundle --file ~/dotfiles/homebrew/Brewfile
-```
-
 - 各種 config
 
 ```sh
 ./dotfiles/script/setup-configs.sh
+```
+
+- brew bundle
+
+```sh
+brew bundle --file ~/dotfiles/homebrew/Brewfile
 ```
 
 - Karabiner-Elements
@@ -130,7 +130,6 @@ gh auth login
 
 ```sh
 ./dotfiles/script/setup-nvim.sh
-./dotfiles/script/install-solargraph.sh
 ```
 
 - git の署名鍵の設定
@@ -153,17 +152,25 @@ ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highligh
 
 - プラグインを追加・更新するときは tmux 内で `prefix + I`（install） / `prefix + U`（update）
 
-- iTerm2
+### iTerm2
 
 ```sh
 ./dotfiles/script/setup-iterm2.sh
 ```
 
-- Hack Nerd Font は Phase 2 の `brew bundle`（`homebrew/Brewfile` の `cask "font-hack-nerd-font"`）で入る
-- iTerm2 を一度終了してから起動し直すと反映される
 - GUI で同じことをする場合は `Settings → General → Preferences` の「Load preferences from a custom folder」で `~/dotfiles/iterm2` を指定する
 - 設定を編集したあと dotfiles に保存したいときは、 `Settings → General → Settings` の「Save changes」を  `Automatically` にする
-  - 初回のみ Mac で要設定
+
+#### フォントに関する注意
+
+- Hack Nerd Font は Phase 2 の `brew bundle` で入る
+- Homebrew Cask で入れたフォントには `com.apple.quarantine`（検疫）が残ることがある
+- その状態では、 iTerm2 のフォント一覧に載らない／選べないことがあるので、入れたあとに下記コマンドを叩く & iTerm2 再起動で選べるようになる（たぶん）
+- また、Hack Nerd Font はフォントブック（Font Book）には出てこない
+
+  ```sh
+  xattr -dr com.apple.quarantine ~/Library/Fonts/HackNerdFont*.ttf
+  ```
 
 #### 確認
 
@@ -174,5 +181,13 @@ ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highligh
 ## Cursorのsetup
 
 ```sh
-./script/setup-cursor.sh
+./dotfiles/script/setup-cursor.sh
+```
+
+## 後回しでOK
+
+- solargraph のインストール（時間がかかる）
+
+```sh
+./dotfiles/script/install-solargraph.sh
 ```
