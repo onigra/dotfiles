@@ -168,9 +168,9 @@ ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highligh
 - その状態では、 iTerm2 のフォント一覧に載らない／選べないことがあるので、入れたあとに下記コマンドを叩く & iTerm2 再起動で選べるようになる（たぶん）
 - また、Hack Nerd Font はフォントブック（Font Book）には出てこない
 
-  ```sh
-  xattr -dr com.apple.quarantine ~/Library/Fonts/HackNerdFont*.ttf
-  ```
+```sh
+xattr -dr com.apple.quarantine ~/Library/Fonts/HackNerdFont*.ttf
+```
 
 #### 確認
 
@@ -183,6 +183,9 @@ ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highligh
 ```sh
 ./dotfiles/script/setup-cursor.sh
 ```
+
+- cursor command のインストール
+  - Command Palette で `Shell Command: Install 'grok-build' command in PATH`
 
 ## 後回しでOK
 
