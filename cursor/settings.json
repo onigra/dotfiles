@@ -15,5 +15,7 @@
   "workbench.colorTheme": "Spinel",
   "rubyLsp.formatter": "standard",
   "extensions.installCooldownHours": 168,
-  "explorer.confirmDelete": false
+  "explorer.confirmDelete": false,
+  "cursor.composer.queueMessageDefaultBehavior": "steer",
+  "cursor.composer.queueManualSendBehavior2": "steer"
 }
