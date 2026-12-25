@@ -45,7 +45,9 @@ Plug 'osyo-manga/vim-over'
 Plug 'tpope/vim-endwise'
 Plug 'terryma/vim-multiple-cursors'
 Plug 'thinca/vim-quickrun'
-Plug 'lukas-reineke/indent-blankline.nvim'
+if !get(g:, 'vscode', 0)
+  Plug 'lukas-reineke/indent-blankline.nvim'
+endif
 
 call plug#end()
 
@@ -53,7 +55,9 @@ call plug#end()
 " indent-blankline.nvim
 " インデントガイド
 "-------------------------------------------------------------------------------
-lua require('indent_blankline_config')
+if !get(g:, 'vscode', 0)
+  lua require('indent_blankline_config')
+endif
 
 "-------------------------------------------------------------------------------
 " vim-airline
