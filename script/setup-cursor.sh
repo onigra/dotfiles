@@ -23,4 +23,4 @@ mkdir -p "$cursor_user_dir"
 ensure_symlink "$dotfiles/cursor/settings.json" "$cursor_user_dir/settings.json"
 
 
-cat $dotfiles/cursor/extensions.txt | xargs -L 1 cursor --install-extension
+cat $dotfiles/cursor/extensions.txt | xargs -L 1 /Applications/Grok\ Build.app/Contents/Resources/app/bin/cursor --install-extension
