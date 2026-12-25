@@ -165,7 +165,7 @@ ln -sf "$(brew --prefix git)/share/git-core/contrib/diff-highlight/diff-highligh
 
 - Hack Nerd Font は Phase 2 の `brew bundle` で入る
 - Homebrew Cask で入れたフォントには `com.apple.quarantine`（検疫）が残ることがある
-- その状態では、 iTerm2 のフォント一覧に載らない／選べないことがあるので、入れたあとに下記コマンドを叩く & iTerm2 再起動で選べるようになる（たぶん）
+- その状態では、 iTerm2 のフォント一覧に載らない／選べないことがあるので、入れたあとに下記コマンドを叩く & PC 再起動で選べるようになる（たぶん）
 - また、Hack Nerd Font はフォントブック（Font Book）には出てこない
 
 ```sh
